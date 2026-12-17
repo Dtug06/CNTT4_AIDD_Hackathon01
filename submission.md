@@ -48,3 +48,5 @@ Diff còn trả `List.of()` thay cho lịch sử và không kiểm ngày mới t
 - Backend: `gradle compileJava` → BUILD SUCCESSFUL, dùng JDK 21 với cấu hình toolchain tạm cho máy kiểm.
 - Không mở hay commit `.env`; thư mục build, `.gradle` và `node_modules` bị `.gitignore` loại trừ.
 - Lịch sử commit và phạm vi thay đổi có thể xem bằng `git log --oneline` và `git log --stat`.
+- Rà soát `git log --stat -n 3`: commit `5a984be` sửa schema và backend (4 tệp); `0210d93` sửa giao diện (2 tệp); `6a19a99` sửa hướng dẫn và phiếu (2 tệp). `git status --short` không in gì tại thời điểm kiểm tra.
+- `git ls-files` lọc `.env`, `node_modules`, `build` và `.gradle`: không có tệp nào được theo dõi trong các đường dẫn đó.
