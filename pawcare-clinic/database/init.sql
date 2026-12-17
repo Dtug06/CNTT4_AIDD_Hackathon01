@@ -3,6 +3,7 @@ USE pawcare_db;
 
 DROP TABLE IF EXISTS reschedule_logs;
 DROP TABLE IF EXISTS stays;
+DROP TABLE IF EXISTS capacity_locks;
 
 CREATE TABLE stays (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -12,8 +13,26 @@ CREATE TABLE stays (
   check_in_date DATE NOT NULL,
   nights INT NOT NULL,
   total_price INT NOT NULL,
-  status VARCHAR(20) NOT NULL DEFAULT 'BOOKED'
+  status VARCHAR(20) NOT NULL DEFAULT 'BOOKED',
+  reschedule_count INT NOT NULL DEFAULT 0,
+  total_fee INT NOT NULL DEFAULT 0,
+  discount INT NOT NULL DEFAULT 0,
+  final_amount INT NOT NULL DEFAULT 0
 );
+
+CREATE TABLE reschedule_logs (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  stay_id BIGINT NOT NULL,
+  old_date DATE NOT NULL,
+  new_date DATE NOT NULL,
+  days_before INT NOT NULL,
+  fee INT NOT NULL,
+  performed_date DATE NOT NULL,
+  FOREIGN KEY (stay_id) REFERENCES stays(id)
+);
+
+CREATE TABLE capacity_locks (id INT PRIMARY KEY);
+INSERT INTO capacity_locks (id) VALUES (1);
 
 -- Default system date (PAWCARE_TODAY): 2026-12-20
 INSERT INTO stays (pet_name, owner_name, kennel_type, check_in_date, nights, total_price, status) VALUES
@@ -26,3 +45,5 @@ INSERT INTO stays (pet_name, owner_name, kennel_type, check_in_date, nights, tot
   ('Bi',    'Hoang Duc Anh',   'SMALL', '2026-12-26', 1, 200000, 'BOOKED'),
   ('Na',    'Bui Thanh Mai',   'SMALL', '2026-12-26', 1, 200000, 'BOOKED'),
   ('Xoai',  'Dang Quang Vinh', 'SMALL', '2026-12-26', 1, 200000, 'BOOKED');
+
+UPDATE stays SET final_amount = total_price WHERE status = 'COMPLETED';
