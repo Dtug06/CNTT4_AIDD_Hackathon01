@@ -6,6 +6,8 @@ body {
   color: #1e293b;
   background: #f8fafc;
 }
+.stay { border-top: 1px solid #e2e8f0; padding: 12px 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
 h1 { color: #b91c1c; margin-bottom: 4px; }
 .meta { color: #64748b; margin-bottom: 20px; font-size: 14px; }
 .card {
